@@ -4,8 +4,12 @@ import framework.annotation.Controller;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class ControllerScanner {
+
+    private static final Logger LOGGER = Logger.getLogger(ControllerScanner.class.getName());
 
     public static List<Class<?>> scan(String classesPath, String controllerPackages) {
         List<Class<?>> controllers = new ArrayList<>();
@@ -44,8 +48,7 @@ public class ControllerScanner {
                         controllers.add(clazz);
                     }
                 } catch (Exception e) {
-                    System.err.println("Impossible de charger : " + file.getName());
-                    e.printStackTrace();
+                    LOGGER.log(Level.WARNING, "Impossible de charger : {0}", file.getName());
                 }
             }
         }

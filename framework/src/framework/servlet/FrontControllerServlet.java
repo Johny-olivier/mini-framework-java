@@ -31,8 +31,17 @@ public class FrontControllerServlet extends HttpServlet {
     private void processController(HttpServletRequest request, HttpServletResponse response) throws IOException {
         response.setContentType("text/plain;charset=UTF-8");
         var writer = response.getWriter();
-        writer.println("URL : " + request.getRequestURI());
+        String uri = sanitize(request.getRequestURI());
+        writer.println("URL : " + uri);
         writer.println("Méthode : " + request.getMethod());
-        writer.println("Controllers : " + controllers.toString());
+    }
+
+    private String sanitize(String input) {
+        if (input == null) return "";
+        return input.replace("&", "&amp;")
+                    .replace("<", "&lt;")
+                    .replace(">", "&gt;")
+                    .replace("\"", "&quot;")
+                    .replace("'", "&#x27;");
     }
 }
