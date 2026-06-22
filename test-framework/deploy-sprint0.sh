@@ -1,8 +1,14 @@
 #!/bin/bash
+set -euo pipefail
 
 APP_NAME="teste-framework"
 BUILD_DIR="build"
 TOMCAT_WEBAPPS="/opt/tomcat/apache-tomcat-10.0.16/webapps"
+
+if [ ! -d "$TOMCAT_WEBAPPS" ]; then
+    echo "ERROR: Tomcat webapps directory not found: $TOMCAT_WEBAPPS" >&2
+    exit 1
+fi
 
 # Nettoyage
 rm -rf "$BUILD_DIR"

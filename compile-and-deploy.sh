@@ -1,3 +1,6 @@
+#!/bin/bash
+set -euo pipefail
+
 cd framework && 
 ./compile.sh && 
 cp framework.jar ../test-framework/WEB-INF/lib &&
