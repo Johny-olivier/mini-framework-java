@@ -1,22 +1,14 @@
 #!/bin/bash
 
-APP_NAME="teste-framework"
-BUILD_DIR="build"
-TOMCAT_WEBAPPS="/opt/tomcat/apache-tomcat-10.0.16/webapps"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+source "$SCRIPT_DIR/../scripts/common.sh"
 
-# Nettoyage
-rm -rf "$BUILD_DIR"
-mkdir -p "$BUILD_DIR"
+BUILD_DIR="build"
+
+clean_build "$BUILD_DIR"
 
 # Copie du contenu web
 cp -r WEB-INF "$BUILD_DIR"
 
-# Création du WAR
-cd "$BUILD_DIR" || exit 1
-jar -cf "$APP_NAME.war" *
-cd ..
-
-# Déploiement
-cp -f "$BUILD_DIR/$APP_NAME.war" "$TOMCAT_WEBAPPS/"
-
-echo "Déploiement terminé."
+create_war "$BUILD_DIR"
+deploy_war "$BUILD_DIR"

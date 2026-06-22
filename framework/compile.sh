@@ -1,8 +1,6 @@
-find src -name "*.java" > sources.txt
+#!/bin/bash
 
-javac \
-    -cp lib/servlet-api.jar \
-    -d build \
-    @sources.txt
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+source "$SCRIPT_DIR/../scripts/common.sh"
 
-rm sources.txt
+compile_java "src" "lib/servlet-api.jar" "build"
